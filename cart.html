@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <title>ZEUS | Order Summary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><div class="logo">ZEUS</div></header>
+    <div class="checkout-card" style="max-width:500px; margin:50px auto; padding:50px; background:#050505; border:1px solid #111; text-align:center;">
+        <h2 style="font-family:'Cinzel', serif; letter-spacing:5px; margin-bottom:30px;">ORDER SUMMARY</h2>
+        
+        <div id="cart-list"></div>
+
+        <div style="border-top:1px solid #222; margin-top:20px; padding-top:20px; display:flex; justify-content:space-between; font-weight:bold; font-size:20px;">
+            <span>TOTAL</span>
+            <span id="final-total">$0.00</span>
+        </div>
+
+        <form style="margin-top:40px; text-align:left;" onsubmit="alert('Transaction Verified. Welcome to the Elite.'); localStorage.removeItem('zeus_cart'); return true;">
+            <div style="margin-bottom:20px;">
+                <label style="font-size:10px; color:#666; letter-spacing:2px; text-transform:uppercase;">Full Name</label>
+                <input type="text" style="width:100%; background:none; border:none; border-bottom:1px solid #333; color:#fff; padding:10px 0; outline:none;" placeholder="Enter your name" required>
+            </div>
+            
+            <div style="margin-bottom:20px;">
+                <label style="font-size:10px; color:#666; letter-spacing:2px; text-transform:uppercase;">Email Address</label>
+                <input type="email" style="width:100%; background:none; border:none; border-bottom:1px solid #333; color:#fff; padding:10px 0; outline:none;" placeholder="Email for secure receipt" required>
+            </div>
+
+            <label style="font-size:10px; color:#666; letter-spacing:2px; text-transform:uppercase;">Payment Method</label>
+            <div style="display:flex; gap:10px; margin:15px 0 30px;">
+                <div class="pay-opt" onclick="selectPayment(this)" style="flex:1; border:1px solid #fff; color:#fff; padding:10px; text-align:center; font-size:10px; cursor:pointer;">CRYPTO</div>
+                <div class="pay-opt" onclick="selectPayment(this)" style="flex:1; border:1px solid #333; color:#666; padding:10px; text-align:center; font-size:10px; cursor:pointer;">CARD</div>
+                <div class="pay-opt" onclick="selectPayment(this)" style="flex:1; border:1px solid #333; color:#666; padding:10px; text-align:center; font-size:10px; cursor:pointer;">WIRE</div>
+            </div>
+
+            <button type="submit" style="width:100%; padding:20px; background:#fff; color:#000; border:none; font-weight:700; letter-spacing:3px; cursor:pointer;">COMPLETE PURCHASE</button>
+        </form>
+
+        <button onclick="localStorage.removeItem('zeus_cart'); location.reload();" style="background:none; border:none; color:#333; margin-top:20px; cursor:pointer; font-size:10px; letter-spacing:2px;">EMPTY VAULT</button>
+    </div>
+
+    <script>
+        const cartList = document.getElementById('cart-list');
+        let cart = JSON.parse(localStorage.getItem('zeus_cart')) || [];
+        let total = 0;
+
+        // This loop pulls every chain from your laptop's memory
+        cart.forEach(item => {
+            total += Number(item.price);
+            cartList.innerHTML += `
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px; color:#888; font-size:14px;">
+                    <span>${item.name.toUpperCase()}</span>
+                    <span>$${Number(item.price).toLocaleString()}</span>
+                </div>`;
+        });
+
+        document.getElementById('final-total').innerText = "$" + total.toLocaleString();
+
+        // Payment selection logic
+        function selectPayment(element) {
+            let options = document.getElementsByClassName('pay-opt');
+            for(let i = 0; i < options.length; i++) {
+                options[i].style.border = "1px solid #333";
+                options[i].style.color = "#666";
+            }
+            element.style.border = "1px solid #fff";
+            element.style.color = "#fff";
+        }
+    </script>
+</body>
+</html>

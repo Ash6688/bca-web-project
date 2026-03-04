@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <title>ZEUS | Luxury Vault</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">ZEUS</div>
+        <a href="cart.html" style="color:#fff; text-decoration:none; font-size:10px; letter-spacing:2px;">VIEW CART</a>
+    </header>
+    
+    <section class="hero">
+        <h1>THE VAULT</h1>
+        <p>Premium Iced Out Collection</p>
+    </section>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/96/43/0d/96430d8312f9ace138d7b7547102807c.jpg" id="img1">
+            <h3>The Syndicate Pendant</h3>
+            <p>$12,500</p>
+            <button class="btn" onclick="goToProduct('img1', 'The Syndicate', '12500')">View Details</button>
+        </div>
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/39/dd/93/39dd9349d86d590e6c9144e21c22c61b.jpg" id="img2">
+            <h3>19mm Miami Cuban</h3>
+            <p>$18,000</p>
+            <button class="btn" onclick="goToProduct('img2', 'Miami Cuban', '18000')">View Details</button>
+        </div>
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/69/9a/ee/699aee0d50e255644d1d1325efbf9e6b.jpg" id="img3">
+            <h3>Central Cee Chain</h3>
+            <p>$8,200</p>
+            <button class="btn" onclick="goToProduct('img3', 'Central Cee Chain', '8200')">View Details</button>
+        </div>
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/68/18/f4/6818f450d50dd2729ad10238ce4d0b5a.jpg" id="img4">
+            <h3>Heavyweight Rope</h3>
+            <p>$5,500</p>
+            <button class="btn" onclick="goToProduct('img4', 'Rope Chain', '5500')">View Details</button>
+        </div>
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/49/74/bb/4974bb0f235c11d4dd8334791816f9d4.jpg" id="img5">
+            <h3>Iced Out Jesus Piece</h3>
+            <p>$15,000</p>
+            <button class="btn" onclick="goToProduct('img5', 'Jesus Piece', '15000')">View Details</button>
+        </div>
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/4e/02/08/4e0208509c4b4ed4ac9fa24fd0b6a2b0.jpg" id="img6">
+            <h3>Two-Tone Spiked Choker</h3>
+            <p>$4,300</p>
+            <button class="btn" onclick="goToProduct('img6', 'Spiked Choker', '4300')">View Details</button>
+        </div>
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/b0/b7/9b/b0b79b03af9e79bc3473d257f711faa7.jpg" id="img7">
+            <h3>Custom Block Letter</h3>
+            <p>$11,200</p>
+            <button class="btn" onclick="goToProduct('img7', 'Block Letter', '11200')">View Details</button>
+        </div>
+    </div>
+
+    <script>
+        function goToProduct(imgId, name, price) {
+            let imgUrl = document.getElementById(imgId).src;
+            window.location.href = `product.html?name=${encodeURIComponent(name)}&price=${price}&img=${encodeURIComponent(imgUrl)}`;
+        }
+    </script>
+</body>
+</html>
